@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Boo ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap');
+
+        * { margin:0; padding:0; box-sizing:border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top, #ff5fa2, #1a0033);
+            overflow: hidden;
+            color: white;
+            height: 100vh;
+        }
+
+        /* Elements */
+        .float { position: absolute; bottom: -50px; animation: floatUp linear infinite; opacity: 0.8; z-index: 1; pointer-events: none; }
+        @keyframes floatUp { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(-120vh) rotate(360deg); } }
+
+        .page { height: 100vh; width: 100%; display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; position: fixed; top: 0; left: 0; z-index: 10; }
+        .active { display: flex; }
+
+        h1 { font-family: 'Pacifico', cursive; font-size: 2.5rem; margin-bottom: 20px; text-shadow: 0 0 20px #ff69b4; }
+        .timer { font-size: 2rem; font-weight: bold; margin-top: 20px; letter-spacing: 2px; color: #ffb3c1; }
+
+        .input-box { padding: 15px; border-radius: 40px; border: 2px solid #ff1493; background: rgba(255, 255, 255, 0.1); color: white; font-size: 1.1rem; text-align: center; outline: none; margin-bottom: 20px; width: 80%; max-width: 300px; }
+
+        .buttons { display: flex; gap: 20px; position: relative; width: 100%; justify-content: center; align-items: center; min-height: 100px; }
+        button { padding: 15px 35px; font-size: 1.1rem; border-radius: 40px; border: none; cursor: pointer; transition: 0.3s; font-weight: bold; }
+        #actionBtn, #yesBtn { background: #ff1493; color: white; box-shadow: 0 0 20px #ff69b4; }
+        #noBtn { background: #444; color: white; position: relative; z-index: 12; }
+
+        .love-text { max-width: 85%; font-size: 1.1rem; line-height: 1.8; background: rgba(255, 255, 255, 0.05); padding: 25px; border-radius: 20px; backdrop-filter: blur(10px); }
+
+        .memory-ghost { position: fixed; width: 130px; height: 130px; object-fit: cover; border-radius: 15px; border: 4px solid white; opacity: 0; transition: opacity 2s; z-index: 2; pointer-events: none; }
+
+        .firework { position: absolute; width: 6px; height: 6px; background: gold; border-radius: 50%; animation: explode 1s ease-out forwards; z-index: 100; }
+        @keyframes explode { from { transform: scale(1); opacity: 1; } to { transform: scale(25); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+<div class="page active" id="timePage">
+    <h1>Letter Pending... 🔒</h1>
+    <p>This thing is encrypted until Valentine's Day.</p>
+    <div class="timer" id="countdown">00:00:00:00</div>
+</div>
+
+<div class="page" id="lockPage">
+    <h1>Identity Check 💖</h1>
+    <p style="margin-bottom: 15px;">To enter, prove it's you.<br>What is your birthday?</p>
+    <input type="text" id="bdayInput" class="input-box" placeholder="Ex: February 14...">
+    <button id="actionBtn" onclick="checkBday()">Unlock My Heart</button>
+</div>
+
+<div class="page" id="askPage">
+    <h1>Will you be my Valentine? 💖</h1>
+    <div class="buttons">
+        <button id="yesBtn" onclick="celebrate()">YES 😘</button>
+        <button id="noBtn">NO 🙈</button>
+    </div>
+</div>
+
+<div class="page" id="lovePage" style="overflow-y: auto;">
+    <h1>I Love You Boo! 💕</h1>
+    <div class="love-text">
+        I loved you. <br> 
+        I am loving you. <br> 
+        And I will love you till the end of my life. 
+        <br><br>
+        I know things have been hard lately, and I'm sorry for my part in that. 
+        You are my safe place, my happiness, and my forever Valentine. 
+        Every heartbeat of mine whispers your name. <br><br>
+        This is just the beginning of our endless story ❤️
+    </div>
+</div>
+
+<script>
+/* 1. Timer Logic */
+const targetDate = new Date("February 14, 2026 00:00:00").getTime();
+
+const timerInterval = setInterval(function() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerHTML = days + "d " + hours + "h " + minutes + "m " + seconds + "s ";
+
+    if (distance < 0) {
+        clearInterval(timerInterval);
+        document.getElementById('timePage').classList.remove('active');
+        document.getElementById('lockPage').classList.add('active');
+    }
+}, 1000);
+
+/* 2. Birthday Logic */
+function checkBday() {
+    const val = document.getElementById('bdayInput').value.toLowerCase();
+    if(val.includes("november 13") || val.includes("11/13")) {
+        document.getElementById('lockPage').classList.remove('active');
+        document.getElementById('askPage').classList.add('active');
+    } else {
+        alert("Incorrect. Only the real Boo knows the secret.");
+    }
+}
+
+/* 3. Unbeatable No Button */
+const noBtn = document.getElementById('noBtn');
+const moveNo = (e) => {
+    const maxX = window.innerWidth - 100;
+    const maxY = window.innerHeight - 50;
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = Math.random() * maxX + 'px';
+    noBtn.style.top = Math.random() * maxY + 'px';
+};
+noBtn.addEventListener('mouseenter', moveNo);
+noBtn.addEventListener('touchstart', (e) => { e.preventDefault(); moveNo(); });
+
+/* 4. Yes Button Celebrate */
+function celebrate() {
+    confetti({ particleCount: 200, spread: 70, origin: { y: 0.6 } });
+    setTimeout(() => {
+        document.getElementById('askPage').style.display = 'none';
+        document.getElementById('lovePage').style.display = 'flex';
+        startMemories();
+    }, 1000);
+}
+
+/* 5. Floating & Memories */
+setInterval(() => {
+    const el = document.createElement('div');
+    el.className = 'float';
+    el.innerHTML = Math.random() > 0.5 ? '❤️' : '🎈';
+    el.style.left = Math.random() * 100 + 'vw';
+    el.style.fontSize = Math.random() * 20 + 20 + 'px';
+    el.style.animationDuration = Math.random() * 5 + 5 + 's';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 10000);
+}, 400);
+
+function startMemories() {
+    const photos = ['https://picsum.photos/200/300?r=1', 'https://picsum.photos/200/300?r=2'];
+    setInterval(() => {
+        const img = document.createElement('img');
+        img.className = 'memory-ghost';
+        img.src = photos[Math.floor(Math.random()*photos.length)];
+        img.style.left = Math.random() * 60 + 'vw';
+        img.style.top = Math.random() * 60 + 'vh';
+        document.body.appendChild(img);
+        setTimeout(() => img.style.opacity = '0.3', 100);
+        setTimeout(() => { img.style.opacity = '0'; setTimeout(() => img.remove(), 2000); }, 4000);
+    }, 3000);
+}
+</script>
+</body>
+</html>
